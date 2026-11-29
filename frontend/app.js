@@ -24,6 +24,10 @@ const tituloFormulario = document.getElementById("tituloFormulario");
 // Elementos del DOM - Mensajes (Actualizados según tu HTML)
 const formContacto = document.getElementById("formularioContacto");
 const listaMensajes = document.getElementById("listaMensajes"); 
+const contactoNombre = document.getElementById("nombreCompleto");
+const contactoCorreo = document.getElementById("contactoEmail");
+const contactoAsunto = document.getElementById("contactoAsunto");
+const contactoMensaje = document.getElementById("contactoMensaje");
 
 
 let productosMemoria = [];
@@ -95,6 +99,82 @@ function escaparHTML(valor) {
 }
 
 // 1. Función para consultar los productos y mostrarlos en el DOM (READ)
+async function cargarMensajesContacto() {
+  if (!listaMensajes) return;
+  try {
+    const respuesta = await fetch(`${API_URL}/mensajes_contacto`);
+    if (!respuesta.ok) throw new Error("No se pudo cargar el historial de mensajes.");
+    const mensajes = await respuesta.json();
+    listaMensajes.innerHTML = "";
+    if (!mensajes.length) {
+      listaMensajes.textContent = "Todavía no hay mensajes.";
+      return;
+    }
+    mensajes.forEach((mensaje) => {
+      const tarjeta = document.createElement("article");
+      tarjeta.className = "tarjeta";
+      tarjeta.innerHTML = `<p><strong>Nombre:</strong> ${escaparHTML(mensaje.nombre_completo)}</p>
+        <p><strong>Correo:</strong> ${escaparHTML(mensaje.correo)}</p>
+        <p><strong>Asunto:</strong> ${escaparHTML(mensaje.asunto)}</p>
+        <p><strong>Mensaje:</strong> ${escaparHTML(mensaje.mensaje)}</p>
+        <p><strong>Fecha de envío:</strong> ${escaparHTML(mensaje.fecha_envio)}</p>
+        <button class="btn-eliminar" type="button" data-id="${escaparHTML(mensaje.id)}">Eliminar mensaje</button>`;
+      tarjeta.querySelector(".btn-eliminar").addEventListener("click", () => eliminarMensajeContacto(mensaje.id));
+      listaMensajes.appendChild(tarjeta);
+    });
+  } catch (error) {
+    console.error("Error al cargar mensajes de contacto:", error);
+    listaMensajes.textContent = "No se pudo cargar el historial de mensajes.";
+  }
+}
+
+async function eliminarMensajeContacto(id) {
+  if (!confirm("¿Deseas eliminar este mensaje?")) return;
+  try {
+    const respuesta = await fetch(`${API_URL}/mensajes_contacto/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+    const resultado = await respuesta.json().catch(() => ({}));
+    if (!respuesta.ok) throw new Error(resultado.mensaje || "No se pudo eliminar el mensaje.");
+    await cargarMensajesContacto();
+  } catch (error) {
+    console.error("Error al eliminar el mensaje:", error);
+    alert(error.message || "No se pudo conectar con el servidor.");
+  }
+}
+
+if (formContacto) {
+  formContacto.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const boton = formContacto.querySelector('button[type="submit"]');
+    boton.disabled = true;
+    try {
+      const respuesta = await fetch(`${API_URL}/mensajes_contacto`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nombre_completo: contactoNombre.value.trim(),
+          correo: contactoCorreo.value.trim(),
+          asunto: contactoAsunto.value.trim(),
+          mensaje: contactoMensaje.value.trim(),
+        }),
+      });
+      const resultado = await respuesta.json().catch(() => ({}));
+      if (!respuesta.ok) throw new Error(resultado.mensaje || "No se pudo enviar el mensaje.");
+      formContacto.reset();
+      alert("Mensaje enviado correctamente.");
+      cargarMensajesContacto();
+    } catch (error) {
+      console.error("Error al enviar el mensaje:", error);
+      alert(error.message || "No se pudo conectar con el servidor.");
+    } finally {
+      boton.disabled = false;
+    }
+  });
+}
+
+cargarMensajesContacto();
+
 async function cargarProductos() {
   if (!listaProductos) return;
 

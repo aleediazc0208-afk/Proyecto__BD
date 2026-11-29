@@ -200,7 +200,7 @@ app.delete("/productos/:id", (req, res) => {
 
 // GET: Obtener todos los mensajes
 app.get("/mensajes_contacto", (req, res) => {
-    const sql = "SELECT * FROM mensajes_contacto";
+    const sql = "SELECT id, nombre_completo, correo, asunto, mensaje, fecha_envio FROM contactos ORDER BY fecha_envio DESC";
 
     conexion.query(sql, (error, resultados) => {
         if (error) {
@@ -216,9 +216,9 @@ app.get("/mensajes_contacto", (req, res) => {
 
 // POST: Registrar un mensaje
 app.post("/mensajes_contacto", (req, res) => {
-    const { nombre, email, asunto, mensaje } = req.body;
+    const { nombre_completo, correo, asunto, mensaje } = req.body;
 
-    if (![nombre, email, asunto, mensaje].every(
+    if (![nombre_completo, correo, asunto, mensaje].every(
         (valor) => typeof valor === "string" && valor.trim()
     )) {
         return res.status(400).json({
@@ -227,13 +227,13 @@ app.post("/mensajes_contacto", (req, res) => {
     }
 
     const sql = `
-        INSERT INTO mensajes_contacto (nombre, email, asunto, mensaje)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO contactos (nombre_completo, correo, asunto, mensaje, fecha_envio)
+        VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)
     `;
 
     const valores = [
-        nombre.trim(),
-        email.trim(),
+        nombre_completo.trim(),
+        correo.trim(),
         asunto.trim(),
         mensaje.trim()
     ];
@@ -248,16 +248,16 @@ app.post("/mensajes_contacto", (req, res) => {
 
         res.status(201).json({
             mensaje: "Mensaje registrado correctamente",
-            id_mensaje: resultado.insertId
+            id: resultado.insertId
         });
     });
 });
 
 // PUT: Actualizar un mensaje por su ID
 app.put("/mensajes_contacto/:id", (req, res) => {
-    const { nombre, email, asunto, mensaje } = req.body;
+    const { nombre_completo, correo, asunto, mensaje } = req.body;
 
-    if (![nombre, email, asunto, mensaje].every(
+    if (![nombre_completo, correo, asunto, mensaje].every(
         (valor) => typeof valor === "string" && valor.trim()
     )) {
         return res.status(400).json({
@@ -266,14 +266,14 @@ app.put("/mensajes_contacto/:id", (req, res) => {
     }
 
     const sql = `
-        UPDATE mensajes_contacto
-        SET nombre = ?, email = ?, asunto = ?, mensaje = ?
-        WHERE id_mensaje = ?
+        UPDATE contactos
+        SET nombre_completo = ?, correo = ?, asunto = ?, mensaje = ?
+        WHERE id = ?
     `;
 
     const valores = [
-        nombre.trim(),
-        email.trim(),
+        nombre_completo.trim(),
+        correo.trim(),
         asunto.trim(),
         mensaje.trim(),
         req.params.id
@@ -303,7 +303,7 @@ app.put("/mensajes_contacto/:id", (req, res) => {
 app.delete("/mensajes_contacto/:id", (req, res) => {
     const id = req.params.id;
 
-    const sql = "DELETE FROM mensajes_contacto WHERE id_mensaje = ?";
+    const sql = "DELETE FROM contactos WHERE id = ?";
 
     conexion.query(sql, [id], (error, resultado) => {
         if (error) {
