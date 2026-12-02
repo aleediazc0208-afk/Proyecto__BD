@@ -497,6 +497,86 @@ form button[type="submit"] { justify-self: stretch; }
 #vistaPrevia { width: 100%; height: 180px; }
 }
 
+/* ===== PÁGINA DE RESEÑAS ===== */
+.pagina-resenas { padding-block: clamp(2.5rem, 6vw, 4rem) 4rem; }
+.encabezado-resenas { margin-bottom: 2rem; }
+.resenas-etiqueta {
+  display: inline-block;
+  margin-bottom: .55rem;
+  color: var(--neon);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+.encabezado-resenas h1 { margin-bottom: .5rem; }
+.resenas-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.pagina-resenas .tarjeta { margin: 0; }
+.resenas-titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  margin-bottom: 1.5rem;
+}
+.resenas-titulo-seccion h2 { margin: 0 !important; font-size: 1.15rem !important; }
+.resenas-titulo-seccion p { margin: .25rem 0 0 !important; font-size: .87rem !important; }
+.resenas-icono {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--neon);
+  font-size: 1.25rem;
+  background: rgba(168, 85, 247, .14);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+}
+.resenas-icono-lista { color: #d8b4fe; }
+.pagina-resenas form { gap: .65rem; }
+.pagina-resenas .campo { min-width: 0; }
+.pagina-resenas .campo label { margin-top: .35rem; }
+.pagina-resenas .campo label span { color: var(--texto-suave); font-size: .82rem; font-weight: 400; }
+.pagina-resenas select { color-scheme: dark; }
+.pagina-resenas select option { background: var(--fondo); color: var(--texto); }
+.resenas-campos-par { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.acciones-form { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+.acciones-form button { margin-top: 0 !important; }
+.btn-cancelar {
+  color: var(--texto-suave);
+  background: transparent;
+  border-color: var(--borde);
+  box-shadow: none;
+}
+#btnCancelarResena[hidden] { display: none; }
+.lista-resenas { display: grid; gap: 1rem; }
+.lista-resenas:empty::after {
+  content: "Aún no hay reseñas publicadas. Cuando compartas una opinión, aparecerá aquí.";
+  display: block;
+  padding: 1.2rem;
+  color: var(--texto-suave);
+  font-size: .92rem;
+  background: rgba(9, 6, 15, .45);
+  border: 1px dashed var(--borde);
+  border-radius: 12px;
+}
+.lista-resenas > * { min-width: 0; }
+
+@media (max-width: 800px) {
+  .resenas-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 520px) {
+  .pagina-resenas .tarjeta { padding: 1.25rem; }
+  .resenas-campos-par { grid-template-columns: 1fr; gap: .25rem; }
+  .acciones-form { flex-direction: column; }
+  .acciones-form button { width: 100%; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
 }

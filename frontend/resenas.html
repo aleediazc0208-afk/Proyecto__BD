@@ -4,27 +4,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Productos — Mi Tienda</title>
+  <meta name="theme-color" content="#09060f" />
+  <title>Reseñas | Mi Tienda</title>
 
-  <!-- Fuente moderna -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-    rel="stylesheet" />
-
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-     <header class="navbar">
+  <header class="navbar">
     <div class="contenedor nav-contenido">
       <a href="index.html" class="logo">Mi<strong>Tienda</strong></a>
-      <nav class="nav-links">
+      <nav class="nav-links" aria-label="Navegación principal">
         <a href="index.html">Inicio</a>
         <a href="productos.html">Productos</a>
         <a href="formulario.html">Formulario</a>
-        <a href="resenas.html">Reseñas</a>
+        <a href="resenas.html" class="activo" aria-current="page">Reseñas</a>
         <a href="contacto.html">Contacto</a>
       </nav>
     </div>
+  </header>
+
+  <main class="contenedor pagina-resenas">
+    <section class="encabezado-principal encabezado-resenas">
+      <span class="resenas-etiqueta">TU EXPERIENCIA CUENTA</span>
+      <h1>Reseñas y opiniones</h1>
+      <p>Comparte tu experiencia y ayuda a otros clientes a elegir mejor.</p>
+    </section>
+
+    <div class="resenas-layout">
+      <section class="tarjeta resenas-formulario" id="registroResena" aria-labelledby="tituloFormularioResena">
+        <div class="resenas-titulo-seccion">
+          <span class="resenas-icono" aria-hidden="true">&#9733;</span>
+          <div>
+            <h2 id="tituloFormularioResena">Escribe una reseña</h2>
+            <p>Cuéntanos qué te pareció tu compra.</p>
+          </div>
+        </div>
+
+        <form id="formularioResena">
+          <input type="hidden" id="resenaId" value="" />
+
+          <div class="campo">
+            <label for="resenaProducto">Nombre del producto</label>
+            <input type="text" id="resenaProducto" name="producto" placeholder="Ej.: Teclado USB ergonómico" required />
+          </div>
+
+          <div class="campo">
+            <label for="resenaCliente">Tu nombre</label>
+            <input type="text" id="resenaCliente" name="cliente" placeholder="Ej.: Michel Díaz" required />
+          </div>
+
+          <div class="campo">
+            <label for="resenaCalificacion">Calificación</label>
+            <select id="resenaCalificacion" name="calificacion" required>
+              <option value="5">&#9733;&#9733;&#9733;&#9733;&#9733; — 5, Excelente</option>
+              <option value="4">&#9733;&#9733;&#9733;&#9733;&#9734; — 4, Muy bueno</option>
+              <option value="3">&#9733;&#9733;&#9733;&#9734;&#9734; — 3, Regular</option>
+              <option value="2">&#9733;&#9733;&#9734;&#9734;&#9734; — 2, Malo</option>
+              <option value="1">&#9733;&#9734;&#9734;&#9734;&#9734; — 1, Muy malo</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="resenaEtiquetas">Etiquetas <span>(separadas por coma)</span></label>
+            <input type="text" id="resenaEtiquetas" name="etiquetas" placeholder="Envío rápido, buena calidad" />
+          </div>
+
+          <div class="resenas-campos-par">
+            <div class="campo">
+              <label for="resenasPros">Lo mejor</label>
+              <input type="text" id="resenasPros" name="pros" placeholder="¿Qué te gustó?" />
+            </div>
+            <div class="campo">
+              <label for="resenasContras">A mejorar</label>
+              <input type="text" id="resenasContras" name="contras" placeholder="¿Qué podría mejorar?" />
+            </div>
+          </div>
+
+          <div class="campo">
+            <label for="resenaComentario">Tu opinión</label>
+            <textarea id="resenaComentario" name="comentario" rows="4" placeholder="Escribe aquí tu experiencia con el producto..." required></textarea>
+          </div>
+
+          <div class="acciones-form">
+            <button type="submit" id="btnGuardarResena" class="btn btn-guardar">Guardar reseña</button>
+            <button type="button" id="btnCancelarResena" class="btn btn-cancelar" hidden>Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="tarjeta resenas-listado" id="seccionListaResenas" aria-labelledby="tituloListaResenas">
+        <div class="resenas-titulo-seccion">
+          <span class="resenas-icono resenas-icono-lista" aria-hidden="true">&#10003;</span>
+          <div>
+            <h2 id="tituloListaResenas">Opiniones publicadas</h2>
+            <p>Experiencias compartidas por nuestros clientes.</p>
+          </div>
+        </div>
+        <div id="ListaResenas" class="lista-resenas" aria-live="polite"><!-- Las reseñas se muestran aquí. --></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer-contenido">
+      <p>&copy; 2026 Mi Tienda Tech. Opiniones y calificaciones de Clientes</p>
+      
+    </div>
+  </footer>
 </body>
+
+</html>
